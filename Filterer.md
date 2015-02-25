@@ -2,11 +2,11 @@
 
 ## Description
 
-The Filterer component pre-processes messages received from the OpenXC simlator or from a VI such as the ELM327. It maintains a lookup table in memory, consisting of a list of specific keys (refered to as can_keys for now) with values. The values are constantly updated to hold the latest value.
+The Filterer component pre-processes messages received from the OpenXC simlator or from a VI such as the ELM327. It maintains a lookup table in memory, consisting of a list of specific keys (refered to as CAN keys for now) with values. The values are constantly updated to hold the latest value.
 
 ## CAN Keys
 
-The following keys have been adapted from the OpenXC specification:
+The following keys and their associated value ranges have been adapted from the OpenXC specification:
 
 * steering_wheel_angle
     * numerical, -600 to +600 degrees
@@ -72,3 +72,5 @@ The following keys have been adapted from the OpenXC specification:
 * longitude
     * numerical, -179.0 to 179.0 degrees with standard GPS accuracy
     * 1Hz 
+
+OpenXC reference: [https://github.com/openxc/openxc-message-format/blob/master/README.md]

@@ -73,4 +73,4 @@ The following keys and their associated value ranges have been adapted from the 
     * numerical, -179.0 to 179.0 degrees with standard GPS accuracy
     * 1Hz 
 
-OpenXC reference: [https://github.com/openxc/openxc-message-format/blob/master/README.md]
+OpenXC reference: https://github.com/openxc/openxc-message-format/blob/master/README.md

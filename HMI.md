@@ -46,6 +46,6 @@ Explanation:
 |  $testCase | e.g. _vehicle_speed_once_  | Unique identifier of the test case  |
 |  $status | _inProgress_, _done_, _failed_  | Status of the test case  |
 |  $notification | e.g. _Please driver faster_ or _CAN not responding_  | Contains either an instruction or other notification for the tester if the test is in progress or an error message if the test failed  |
-|  Metadata | e.g. _vehicle_speed_: "50"  | _Metadata_ contains additional information that is specific to each test case and relevant to the tester.   |
+|  Metadata | e.g. { vehicle_speed: "50" }  | _Metadata_ contains additional information that is specific to each test case and relevant to the tester.   |
 
 ### Test Case Nr. 1: Vehicle Speed Once

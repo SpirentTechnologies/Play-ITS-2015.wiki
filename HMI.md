@@ -19,9 +19,32 @@ where _$testCase_ is the unique identifier of the test case and _$action_ is eit
 ## Test Cases
 
 ### Description
-Once a test case has started, the _HMI-App_ regularly polls the _HMI-Service_ to keep track of the test progress and result. This information is then relayed to the tester.
+Once a test case has started, the _HMI-App_ regularly polls the _HMI-Service_ to keep track of the test progress. This status information is then relayed to the tester.
 
 ### HTTP Request Method
-Information related to the progress of a test case is obtaining by the client from the server using the HTTP POST request method.
+Information related to the progress status of a test case is obtained by the client from the server using the HTTP GET request method.
+The following key-value pair is sent in the URL of the GET request:
+```
+?TestCase=$testCase
+```
+where _$testCase_ is the unique identifier of the test case.
+The response containing the status information is encapsulated in JSON and has the following base structure:
+```JSON
+{
+  "TestCase": "$testCase",
+  "Progress": {
+    "Status": "$status",
+    "Notification": "$notification"
+  },
+  "Metadata": {}
+}
+```
+Explanation:
+|  Key | Value(s)  | Description   |
+|---|---|---|
+|  $testCase | e.g. _vehicle_speed_once_  | Unique identifier of the test case  |
+|  $status | _inProgress_, _done_, _failed_  | Status of the test case  |
+|  $notification | e.g. _Please driver faster_ or _CAN not responding_  | Contains either an instruction or other notification for the tester if the test is in progress or an error message if the test failed  |
+|  Metadata | e.g. _vehicle_speed_  | Metadata contains additional information that is specific to each test case and relevant to the tester  |
 
 ### Test Case Nr. 1: Vehicle Speed Once

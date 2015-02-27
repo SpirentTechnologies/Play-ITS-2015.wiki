@@ -14,10 +14,14 @@ The following key-value pair is used:
 ```
 TestCase=$testCase&Action=$action
 ```
-where _$testCase_ is the unique identifier of the test case and _$action_ contains either _start_, _stop_ or _restart_.
+where _$testCase_ is the unique identifier of the test case and _$action_ is either _start_, _stop_ or _restart_.
 
 ## Test Cases
 
+### Description
+Once a test case has started, the _HMI-App_ regularly polls the _HMI-Service_ to keep track of the test progress and result. This information is then relayed to the tester.
+
 ### HTTP Request Method
+Information related to the progress of a test case is obtaining by the client from the server using the HTTP POST request method.
 
 ### Test Case Nr. 1: Vehicle Speed Once

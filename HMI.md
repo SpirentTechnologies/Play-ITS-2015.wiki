@@ -14,8 +14,7 @@ The following key-value pair is used:
 ```
 TestCase=$testCase&Action=$action
 ```
-
-
+where _$testCase_ is the unique identifier of the test case and _$action_ contains either _start_, _stop_ or _restart_.
 
 ## Test Cases
 

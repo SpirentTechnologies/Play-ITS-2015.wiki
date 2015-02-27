@@ -49,3 +49,25 @@ Explanation:
 |  Metadata | e.g. { vehicle_speed: "50" }  | _Metadata_ contains additional information that is specific to each test case and relevant to the tester.   |
 
 ### Test Case Nr. 1: Vehicle Speed Once
+#### Description
+__ID__: vehicle_speed_once
+This test requires the tester to reach a speed of 50 km/h with the System Under Test (SUT) i.e. the test vehicle.
+#### Start Test
+The client starts the test by sending a POST request with the following content:
+```
+TestCase=vehicle_speed_once&Action=start
+```
+#### Get progress
+Assuming that the test is in progress and that the vehicle has a speed lower than the target speed, the response on a progress request would consist of the following information:
+```JSON
+{
+  "TestCase": "vehicle_speed_once",
+  "Progress": {
+    "Status": "inProgress",
+    "Notification": "Please drive faster"
+  },
+  "Metadata": {
+    "vehicle_speed": "40"
+  }
+}
+```

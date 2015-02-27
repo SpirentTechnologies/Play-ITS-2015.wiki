@@ -1,76 +1,53 @@
-# Filterer Component
+# CAN ELM 327 adaptation
 
-## Description
+## Introduction
+This is an implentation of the CAN ELM 327 adaptation. It uses messages in OpenXC-Json-Format, and builds a current  value-database. The data is received from the [OpenXC Simulator] (https://github.com/openxc/openxc-vehicle-simulator) or directly via hardware from the [ELM327 Module](http://elmelectronics.com/DSheets/ELM327DS.pdf). This database is used by the [TTWorkbench] (https://github.com/TestingTechnologies/Play-ITS-2015/tree/master/TTCN) for further treatment. If the messages are received directly from the hardware, it is necessary to convert the messages to the OpenXC message format.
 
-The Filterer component pre-processes messages received from the OpenXC simlator or from a VI such as the ELM327. It maintains a lookup table in memory, consisting of a list of specific keys (refered to as CAN keys for now) with values. The values are constantly updated to hold the latest value.
+## Data-Table
+The data-table has follwing entries:
 
-## CAN Keys
+- steering_wheel_angle
+- torque_at_transmission
+- engine_speed
+- vehicle_speed
+- accelerator_pedal_position
+- parking_brake_status
+- brake_pedal_status
+- transmission_gear_position
+- gear_lever_position
+- odometer
+- ignition_status
+- fuel_level
+- fuel_consumed_since_restart
+- door_status
+- headlamp_status
+- high_beam_status
+- windshield_wiper_status
+- latitude
+- longitude
 
-The following keys and their associated value ranges have been adapted from the OpenXC specification:
+And looks like this:
 
-* steering_wheel_angle
-    * numerical, -600 to +600 degrees
-    * 10Hz
-* torque_at_transmission
-    * numerical, -500 to 1500 Nm
-    * 10Hz
-* engine_speed
-    * numerical, 0 to 16382 RPM
-    * 10Hz
-* vehicle_speed
-    * numerical, 0 to 655 km/h (this will be positive even if going in reverse
-      as it's not a velocity, although you can use the gear status to figure out
-      direction)
-    * 10Hz
-* accelerator_pedal_position
-    * percentage
-    * 10Hz
-* parking_brake_status
-    * boolean, (true == brake engaged)
-    * 1Hz, but sent immediately on change
-* brake_pedal_status
-    * boolean (True == pedal pressed)
-    * 1Hz, but sent immediately on change
-* transmission_gear_position
-    * states: first, second, third, fourth, fifth, sixth, seventh, eighth,
-      ninth, tenth, reverse, neutral
-    * 1Hz, but sent immediately on change
-* gear_lever_position
-    * states: neutral, park, reverse, drive, sport, low, first, second, third,
-      fourth, fifth, sixth, seventh, eighth, ninth, tenth
-    * 1Hz, but sent immediately on change
-* odometer
-    * Numerical, km
-        0 to 16777214.000 km, with about .2m resolution
-    * 10Hz
-* ignition_status
-    * states: off, accessory, run, start
-    * 1Hz, but sent immediately on change
-* fuel_level
-    * percentage
-    * 2Hz
-* fuel_consumed_since_restart
-    * numerical, 0 - 4294967295.0 L (this goes to 0 every time the vehicle
-      restarts, like a trip meter)
-    * 10Hz
-* door_status
-    * Value is State: driver, passenger, rear_left, rear_right.
-    * Event is boolean: true == ajar
-    * 1Hz, but sent immediately on change
-* headlamp_status
-    * boolean, true is on
-    * 1Hz, but sent immediately on change
-* high_beam_status
-    * boolean, true is on
-    * 1Hz, but sent immediately on change
-* windshield_wiper_status
-    * boolean, true is on
-    * 1Hz, but sent immediately on change
-* latitude
-    * numerical, -89.0 to 89.0 degrees with standard GPS accuracy
-    * 1Hz
-* longitude
-    * numerical, -179.0 to 179.0 degrees with standard GPS accuracy
-    * 1Hz 
+| OpenXC-Key    | OBD2-Key                 | ValueA | ValueB | Timestamp  |
+|---------------|--------------------------|--------|--------|------------|
+| vehicle_speed | 0D                       |        |        | 1424944430 |
+| engine_speed  | 0C                       | 3267   |        | 1424942430 |
+| door_status   | (depends on manufacturer | driver | true   | 1424945123 |
 
-OpenXC reference: https://github.com/openxc/openxc-message-format/blob/master/README.md
+## Used Software
+- [OpenXC Simulator] (https://github.com/openxc/openxc-vehicle-simulator)
+- [OpenXC message Format] (https://github.com/openxc/openxc-message-format)
+- [OpenXC] (https://github.com/openxc)
+
+## Used Hardware
+- [ELM327 Module](http://elmelectronics.com/DSheets/ELM327DS.pdf)
+- COHDA-Boxes
+- CAN compatible Car
+
+## Instruction
+
+```
+1.a.) Start the OpenXC Simulator
+1.b.) Connect the Hardware
+2.) run file.jar
+```

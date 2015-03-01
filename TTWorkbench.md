@@ -6,3 +6,6 @@ On the other side it communicates with the HMI, which delegates order of the mai
 
 ## Filterer request
 The request contains an OpenXC-key, which will be send as charString. As response also a charString is received, which contains the corresponding value. 
+
+## HMI communication
+For each testcase a sperate port is definded. The HMI sends a request on one of the defind ports. After the execution and validation the result is returned. Furthermore there exist a port for user commands (i.e. "Speed up!"; "Break!").  

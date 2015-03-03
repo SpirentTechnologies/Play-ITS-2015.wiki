@@ -5,7 +5,7 @@ The TTWorkbench component is the main component, which contains the logical rule
 On the other side TTman communicates with the HMI, which delegates order of the main component to the user. Additionally the user can choose in the HMI which test case wil be executed. So the comunication between main component and HMI is bidirectional.
 Internal the testcases inform TTman over their status by actions.
 
-## Filterer request
+## Filter request
 The request contains an OpenXC-key, which will be send as charString. As response also a charString is received, which contains the corresponding value. 
 
 ## HMI communication

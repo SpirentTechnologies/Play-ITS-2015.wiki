@@ -1,11 +1,13 @@
 # TTWorkbench Component
 
 ## Description
-The TTWorkbench component is the main component, which contains the logical rules for the test cases. It communicates on one side with [Filterer](https://github.com/TestingTechnologies/Play-ITS-2015/wiki/Filterer), which return requested values. 
-On the other side it communicates with the HMI, which delegates order of the main component to the user. Additionally the user can choose in the HMI which test case wil be executed. So the comunication between main component and HMI is bidirectional.
+The TTWorkbench component is the main component, which contains the logical rules for the test cases. It consistof the testcase management tool TTman and a group of testcases which are defined in TTCN-3. On one side the testcases communicates with the [Filter](https://github.com/TestingTechnologies/Play-ITS-2015/wiki/Filterer), which return requested values. 
+On the other side TTman communicates with the HMI, which delegates order of the main component to the user. Additionally the user can choose in the HMI which test case wil be executed. So the comunication between main component and HMI is bidirectional.
+Internal the testcases inform TTman over their status by actions.
 
 ## Filterer request
 The request contains an OpenXC-key, which will be send as charString. As response also a charString is received, which contains the corresponding value. 
 
 ## HMI communication
-For each testcase a sperate port is definded. The HMI sends a request on one of the defind ports. After the execution and validation the result is returned. Furthermore there exist a port for user commands (i.e. "Speed up!"; "Break!").  
+The communication with the HMI is done by the component TTman. At the beginning TTman is started by the HMI. TTman receives the testcase selection from the HMI and executes the specific testcase. 
+ After the execution and validation the result is returned. Furthermore there exist a port for user commands (i.e. "Speed up!"; "Break!").  

@@ -1,12 +1,18 @@
 # Human Machine Interface
 
 ## Overview
-The HMI subsystem consists of two primary components, namely the _HMI-Service_ and the _HMI-App_. The _HMI-Service_ is a sub component of the TTCN-3 _Tester_ of this project. It uses the HTTP Plugin to act as a HTTP server. The _HMI-App_ is an Android application and acts as a HTTP client.
+The HMI subsystem consists of two primary components, namely the _HMI-Service_ and the _HMI-App_. The _HMI-Service_ is a standalone Java application that communicates with the _TTman_ server to manage test cases. The _HMI-App_ is an Android application. The _HMI-Service_ and _HMI-App_ communicate via Java sockets.
 
-## Test Case Control
+## Test case control
+The tester is the user of the system and controls which test case is to be executed. The tester selects a test case through the _HMI-App_ and starts it. This information is then relayed to the _Core's_ business logic via the _HMI-Service_. The tester can also terminate or restart tests.
 
-### Description
-The tester is the user of the system and controls which test case is to be executed. The tester selects a test case through the _HMI-App_. This information is then relayed to the _Tester's_ business logic via the _HMI-Service_. The tester can also terminate or restart tests.
+The following message format is sent from the client to the server:
+
+| Variable name | Value |
+| --- | --- |
+| testCaseId | e.g. TC_VEHICLE_SPEED_OVER_50 |
+| command | start or stop |
+| timestamp | YYYY-MM-dd HH:mm:ss |
 
 ### HTTP Request Method
 Actions related to the controlling of test cases are transported from the client to the server using the HTTP POST request method. Such information is submitted using the application/x-www-form-urlencoded content type.

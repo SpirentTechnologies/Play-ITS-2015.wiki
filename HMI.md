@@ -17,7 +17,7 @@ Any test case control message leads to an acknowledgement being sent back from t
 
 | Variable name | Type | Value |
 | --- | --- | --- |
-| testCaseId | String | e.g. TC_VEHICLE_SPEED_OVER_50 |
+| testCaseId | String | e.g. "TC_VEHICLE_SPEED_OVER_50" |
 | timestamp | timestamp | YYYY-MM-dd HH:mm:ss |
 | response | String | "ACK" |
 
@@ -32,11 +32,13 @@ The following table describes the message format:
 | --- | --- | --- |
 | testCaseId | String | e.g. "TC_VEHICLE_SPEED_OVER_50" |
 | timestamp | timestamp | YYYY-MM-dd HH:mm:ss |
-| statusType | String |  verdict or stage |
+| statusType | String |  "verdict" or "stage" |
 | status (verdict) | integer | 1 (pass), 0 (fail) or -1 (inconclusive) |
 | status (stage) | e.g. 1 (stage 1), 2 (stage 2), ... |
 
 Note that some test cases may require 1 or more conditions to be fulfilled. Stages are used to notify the tester which stage is currently active i.e. needs to be completed. Furthermore, the timestamp is assigned by the _HMI-Service_ and not the _Core_.
+
+The statusType and status information is provided by the _Core_ to the _HMI-Service_.
 
 ## Test cases
 

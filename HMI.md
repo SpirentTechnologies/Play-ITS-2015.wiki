@@ -8,18 +8,18 @@ The tester is the user of the system and controls which test case is to be execu
 
 The following message format is sent from the client to the server:
 
-| Variable name | Value |
-| --- | --- |
-| testCaseId | e.g. TC_VEHICLE_SPEED_OVER_50 |
-| command | start or stop |
+| Variable name | Type | Value |
+| --- | --- | --- |
+| testCaseId | String | e.g. "TC_VEHICLE_SPEED_OVER_50" |
+| command | String | "start" or "stop" |
 
 Any test case control message leads to an acknowledgement being sent back from the server to the client, with the following format:
 
-| Variable name | Value |
-| --- | --- |
-| testCaseId | e.g. TC_VEHICLE_SPEED_OVER_50 |
-| timestamp | YYYY-MM-dd HH:mm:ss |
-| response | ACK |
+| Variable name | Type | Value |
+| --- | --- | --- |
+| testCaseId | String | e.g. TC_VEHICLE_SPEED_OVER_50 |
+| timestamp | timestamp | YYYY-MM-dd HH:mm:ss |
+| response | String | "ACK" |
 
 The timestamp exists solely for development purposes.
 
@@ -28,13 +28,13 @@ Once a test case has started, the _HMI-Service_ pushes event notifications origi
 
 The following table describes the message format:
 
-| Variable name | Value |
-| --- | --- |
-| testCaseId | e.g. TC_VEHICLE_SPEED_OVER_50 |
-| timestamp | YYYY-MM-dd HH:mm:ss |
-| statusType | verdict or non-verdict |
-| status (verdict) | pass, fail or inconclusive |
-| status (non-verdict) | e.g. stage1, stage2, ... |
+| Variable name | Type | Value |
+| --- | --- | --- |
+| testCaseId | String | e.g. "TC_VEHICLE_SPEED_OVER_50" |
+| timestamp | timestamp | YYYY-MM-dd HH:mm:ss |
+| statusType | String |  verdict or stage |
+| status (verdict) | integer | 1 (pass), 0 (fail) or -1 (inconclusive) |
+| status (stage) | e.g. 1 (stage 1), 2 (stage 2), ... |
 
 Note that some test cases may require 1 or more conditions to be fulfilled. Stages are used to notify the tester which stage is currently active i.e. needs to be completed. Furthermore, the timestamp is assigned by the _HMI-Service_ and not the _Core_.
 
@@ -49,25 +49,25 @@ This simple test case only has a single stage, namely to reach 50 km/h. The test
 
 | Variable name | Value |
 | --- | --- |
-| testCaseId | TC_VEHICLE_SPEED_OVER_50 |
+| testCaseId | "TC_VEHICLE_SPEED_OVER_50" |
 | timestamp | 2015-03-05 12:22:40 |
-| command | start |
+| command | "start" |
 
-#### Test case status (non-verdict)
+#### Test case status (stage)
 
 | Variable name | Value |
 | --- | --- |
-| testCaseId | TC_VEHICLE_SPEED_OVER_50 |
+| testCaseId | "TC_VEHICLE_SPEED_OVER_50" |
 | timestamp | 2015-03-05 12:22:45 |
-| statusType | non-verdict |
-| status | stage1 |
+| statusType | "stage" |
+| status | 1 |
 
 #### Test case status (verdict)
 
 | Variable name | Value |
 | --- | --- |
-| testCaseId | TC_VEHICLE_SPEED_OVER_50 |
+| testCaseId | "TC_VEHICLE_SPEED_OVER_50" |
 | timestamp | 2015-03-05 12:22:58 |
-| statusType | verdict |
-| status | pass |
+| statusType | "verdict" |
+| status | 1 |
 

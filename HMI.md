@@ -11,7 +11,6 @@ The following message format is sent from the client to the server:
 | Variable name | Value |
 | --- | --- |
 | testCaseId | e.g. TC_VEHICLE_SPEED_OVER_50 |
-| timestamp | YYYY-MM-dd HH:mm:ss |
 | command | start or stop |
 
 Any test case control message leads to an acknowledgement being sent back from the server to the client, with the following format:
@@ -21,6 +20,8 @@ Any test case control message leads to an acknowledgement being sent back from t
 | testCaseId | e.g. TC_VEHICLE_SPEED_OVER_50 |
 | timestamp | YYYY-MM-dd HH:mm:ss |
 | response | ACK |
+
+The timestamp exists solely for development purposes.
 
 ## Test case status
 Once a test case has started, the _HMI-Service_ pushes event notifications originating from the _Core_ to the _HMI-App_. Notifications consist of either verdict or non-verdict test status information. Non-verdict information provides details of a test that is still in progress.
@@ -35,7 +36,7 @@ The following table describes the message format:
 | status (verdict) | pass, fail or inconclusive |
 | status (non-verdict) | e.g. stage1, stage2, ... |
 
-Note that some test cases may require 1 or more conditions to be fulfilled. Stages are used to notify the tester which stage is currently active i.e. needs to be completed.
+Note that some test cases may require 1 or more conditions to be fulfilled. Stages are used to notify the tester which stage is currently active i.e. needs to be completed. Furthermore, the timestamp is assigned by the _HMI-Service_ and not the _Core_.
 
 ## Test cases
 

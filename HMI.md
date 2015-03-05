@@ -14,6 +14,14 @@ The following message format is sent from the client to the server:
 | command | start or stop |
 | timestamp | YYYY-MM-dd HH:mm:ss |
 
+Any test case control message leads to an acknowledgement being sent back from the server to the client, with the following format:
+
+| Variable name | Value |
+| --- | --- |
+| testCaseId | e.g. TC_VEHICLE_SPEED_OVER_50 |
+| timestamp | YYYY-MM-dd HH:mm:ss |
+| response | ACK |
+
 ### HTTP Request Method
 Actions related to the controlling of test cases are transported from the client to the server using the HTTP POST request method. Such information is submitted using the application/x-www-form-urlencoded content type.
 The following key-value pair is used:

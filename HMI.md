@@ -46,6 +46,28 @@ The statusType and status information is provided by the _Core_ to the _HMI-Serv
 
 ***
 
+## HMI service and CoreTestLogic
+The HMI service uses the TTman client API to communicate with the TTserver to start test cases and receive status information about test cases.
+Test cases relay information to the HMI service using the `action` function. The function looks as follows for relaying progress information:
+
+```java
+action("stage:$stage")
+```
+
+where `$stage` is an integer from 1 onwards.
+
+Here is the function used for relaying verdict information:
+
+
+```java
+action("verdict:$verdict")
+```
+where `$verdict` can have the integer values 1 (for pass), 0 (for fail) and -1 (for inconclusive).
+
+The HMI-service parses received information using the Java MessageFormat class.
+
+***
+
 ## Test cases
 
 ### TC_VEHICLE_SPEED_OVER_50
@@ -80,24 +102,3 @@ This simple test case only has a single stage, namely to reach 50 km/h. The test
 | status | 1 |
 
 ***
-
-## HMI service and CoreTestLogic
-The HMI service uses the TTman client API to communicate with the TTserver to start test cases and receive status information about test cases.
-Test cases relay information to the HMI service using the `action` function. The function looks as follows for relaying progress information:
-
-```java
-action("stage:$stage")
-```
-
-where `$stage` is an integer from 1 onwards.
-
-Here is the function used for relaying verdict information:
-
-
-```java
-action("verdict:$verdict")
-```
-where `$verdict` can have the integer values 1 (for pass), 0 (for fail) and -1 (for inconclusive).
-
-The HMI-service parses received information using the Java MessageFormat class.
-

@@ -3,6 +3,13 @@
 ## Overview
 The HMI subsystem consists of two primary components, namely the _HMI-Service_ and the _HMI-App_. The _HMI-Service_ is a standalone Java application that communicates with the _TTman_ server to manage test cases. The _HMI-App_ is an Android application. The _HMI-Service_ and _HMI-App_ communicate via Java sockets.
 
+## TODO
+TTserver <-> HMI-service communication:
+test cases use action($string) to relay information to the HMI service. There are two types of information - verdict and stage. Key value pairs are delimited via the ":" symbol.
+verdict example: action("verdict:1") for a pass verdict.
+stage example: action("stage:1") for stage 1.
+The HMI-service parses the content using the Java MessageFormat class.
+
 ## Test case control
 The tester is the user of the system and controls which test case is to be executed. The tester selects a test case through the _HMI-App_ and starts it. This information is then relayed to the _Core's_ business logic via the _HMI-Service_. The tester can also terminate or restart tests.
 

@@ -11,8 +11,8 @@ The following message format is sent from the client to the server:
 | Variable name | Value |
 | --- | --- |
 | testCaseId | e.g. TC_VEHICLE_SPEED_OVER_50 |
-| command | start or stop |
 | timestamp | YYYY-MM-dd HH:mm:ss |
+| command | start or stop |
 
 Any test case control message leads to an acknowledgement being sent back from the server to the client, with the following format:
 
@@ -22,15 +22,21 @@ Any test case control message leads to an acknowledgement being sent back from t
 | timestamp | YYYY-MM-dd HH:mm:ss |
 | response | ACK |
 
-### HTTP Request Method
-Actions related to the controlling of test cases are transported from the client to the server using the HTTP POST request method. Such information is submitted using the application/x-www-form-urlencoded content type.
-The following key-value pair is used:
-```
-TestCase=$testCase&Action=$action
-```
-where _$testCase_ is the unique identifier of the test case and _$action_ is either _start_, _stop_ or _restart_.
+## Test case status
+Once a test case has started, the _HMI-Service_ pushes event notifications originating from the _Core_ to the _HMI-App_. Notifications consist of either verdict or non-verdict test status information. Non-verdict information provides details of a test that is still in progress.
 
-## Test Cases
+The following table describes the message format:
+| Variable name | Value |
+| --- | --- |
+| testCaseId | e.g. TC_VEHICLE_SPEED_OVER_50 |
+| timestamp | YYYY-MM-dd HH:mm:ss |
+| statusType | verdict or non-verdict |
+| status (verdict) | pass, fail or inconclusive |
+| status (non-verdict) | e.g. stage1, stage2, ... |
+
+Note that some test cases may require 1 or more conditions to be fulfilled. Stages are used to highlight which conditions have been met at a specific point in time.
+
+## Test cases
 
 ### Description
 Once a test case has started, the _HMI-App_ regularly polls the _HMI-Service_ to keep track of the test progress. This status information is then relayed to the tester.

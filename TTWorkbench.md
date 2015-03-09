@@ -5,8 +5,29 @@ The TTWorkbench component is the main component, which contains the logical rule
 On the other side TTman communicates with the HMI, which delegates orders of the main component to the user. Additionally the user can choose in the HMI which test case will be executed. So the comunication between main component and HMI is bidirectional.
 Internally the testcases inform TTman over their status by actions.
 
-## Filter request
-The request contains an OpenXC-key, which will be send as charString. As response also a charString is received, which contains the corresponding value. 
+##Filter Communication
+### Request
+
+As request a TTCN-3 record is created. This record is parsed to an universal JSON message by an external plug-in and send to the Filter. The request record contains following parameters:
+
+| type          | Key       | Comment          |
+|---------------|-----------|------------------|
+| charstring    | reqType   | "start" or "stop"|
+| reqData[]     | reqData   | list of reqData  |
+
+The type reqData is an own defined data type record:
+
+
+| type          | Key       | Comment   |
+|---------------|-----------|-----------|
+| charstring    | key       |           |
+| integer       | intervall | optional  |
+ 
+
+
+### Response 
+
+As response the Filter sends a JSON message, which is parsed to a TTCN-3 record by an external plug-in.
 
 
 As response the TTworkbench receives following values:

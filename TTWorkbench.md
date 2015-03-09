@@ -12,7 +12,7 @@ The request contains an OpenXC-key, which will be send as charString. As respons
 As response the TTworkbench receives following values:
 
 | type          | Key       | Comment   |
-|---------------|-----------|           |
+|---------------|-----------|-----------|
 | charstring    | OpenXCKey |           |
 | charstring    | OpenBD2Key|           |
 | union         | valueA    |           |

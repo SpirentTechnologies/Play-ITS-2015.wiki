@@ -42,4 +42,6 @@ As response the TTworkbench receives following values:
 
 ## HMI communication
 The communication with the HMI is done by the component TTman. At the beginning TTman is started by the HMI. TTman receives the testcase selection from the HMI and executes the specific testcase. 
- After the execution and validation the result is returned. Furthermore there exists a port for user commands (e.g. "Speed up!"; "Break!").  
+ After the execution and validation the result is returned by actions:
+
+`action("verdict:" & int2str(f_verdictToInt(v_ret)));`

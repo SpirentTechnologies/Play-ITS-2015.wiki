@@ -8,6 +8,17 @@ Internally the testcases inform TTman over their status by actions.
 ## Filter request
 The request contains an OpenXC-key, which will be send as charString. As response also a charString is received, which contains the corresponding value. 
 
+
+As response the TTworkbench receives following values:
+
+| type| Key|Comment|
+|---------------|-----------||
+| charstring    | OpenXCKey ||
+| charstring    | OpenBD2Key ||
+| union | valueA ||
+| boolean | valueB | optional||
+| timeStamp| timeStamp ||
+
 ## HMI communication
 The communication with the HMI is done by the component TTman. At the beginning TTman is started by the HMI. TTman receives the testcase selection from the HMI and executes the specific testcase. 
  After the execution and validation the result is returned. Furthermore there exists a port for user commands (e.g. "Speed up!"; "Break!").  

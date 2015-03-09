@@ -11,13 +11,13 @@ The request contains an OpenXC-key, which will be send as charString. As respons
 
 As response the TTworkbench receives following values:
 
-| type| Key|Comment|
-|---------------|-----------||
-| charstring    | OpenXCKey ||
-| charstring    | OpenBD2Key ||
-| union | valueA ||
-| boolean | valueB | optional||
-| timeStamp| timeStamp ||
+| type          | Key       | Comment   |
+|---------------|-----------|           |
+| charstring    | OpenXCKey |           |
+| charstring    | OpenBD2Key|           |
+| union         | valueA    |           |
+| boolean       | valueB    | optional  |
+| timeStamp     | timeStamp |           |
 
 ## HMI communication
 The communication with the HMI is done by the component TTman. At the beginning TTman is started by the HMI. TTman receives the testcase selection from the HMI and executes the specific testcase. 

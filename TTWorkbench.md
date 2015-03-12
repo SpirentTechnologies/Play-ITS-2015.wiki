@@ -52,24 +52,24 @@ Here we list a bunch of test cases we defined. Our first "Hello World" test case
 |                 Name                | S |             Description           |        Key      |    Value    | Timespan |
 |-------------------------------------|---|-----------------------------------|----------------|-------------|-------|
 | Test steering wheel angle |   1   | Change ignition state to “accessory” | ignition_status | "accessory" | |
-|  |   2   | Turn the wheel most left | steering_wheel_angle  | -600° | |
-|  |   3   | Turn the wheel most right | steering_wheel_angle  | +600° | |
-|  |   4   | Return the wheel to the middle state | steering_wheel_angle  | -90° - +90°  | |
-| Test headlamp status|   1   | Change ignition state to “run” | ignition_status | "run" | |
-|  |   2   | Turn the headlamp off (optional) | headlamp_status   | False | |
-|  |   3   | Turn the headlamp on | headlamp_status   | True | |
-|  |   4   | Turn the headlamp off | headlamp_status   | False | |
-| Test engine rotation speed | 1  | Change ignition state to “start” | ignition_status | "start" | |
-|  |   2   | Set transmission gear position to | transmission_gear_position   | "neutral" | |
-|  |   3  | Press gas pedal, keep engine speed over 2500 rpm for more than 10 seconds | engine_speed   | >2500 | ~10s |
-|  |   4  | Release the gas pedal | accelerator_pedal_position   | 0% | |
-| Test full brake with speed over 60 km/h |   1   | Change ignition state to “start” | ignition_status | "start" | |
+|  |   2   | Turn the wheel most left | steering_wheel_angle  | -600° | 10 s|
+|  |   3   | Turn the wheel most right | steering_wheel_angle  | +600° | 10 s|
+|  |   4   | Return the wheel to the middle state | steering_wheel_angle  | -90° - +90°  | 10 s|
+| Test open door with speed over 50 km/h  | 1  | Change ignition state to “start” | ignition_status | "start" | 10 s|
+|  |   2   | Speed up to over 50 km/h | vehicle_speed   | >50 km/h | 30 s|
+|  |   3   | Carefully open the door on driver side | door_status   | valueA: driver, valueB: False | 15 s|
+|  |   4   | Close door | door_status  | valueA: driver, valueB: False | 15 s|
+| Test headlamp status|   1   | Change ignition state to “run” | ignition_status | "run" | 10 s|
+|  |   2   | Turn the headlamp off (optional) | headlamp_status   | False | 10 s|
+|  |   3   | Turn the headlamp on | headlamp_status   | True | 10 s|
+|  |   4   | Turn the headlamp off | headlamp_status   | False | 10 s|
+| Test engine rotation speed | 1  | Change ignition state to “start” | ignition_status | "start" | 10 s|
+|  |   2   | Set transmission gear position to | transmission_gear_position   | "neutral" | 10 s|
+|  |   3  | Press gas pedal, keep engine speed over 2500 rpm for more than 10 seconds | engine_speed   | >2500 | 20 s |
+|  |   4  | Release the gas pedal | accelerator_pedal_position   | 0% | 10 s |
+| Test full brake with speed over 60 km/h |   1   | Change ignition state to “start” | ignition_status | "start" | 10 s |
 |  |   2   | Speed up to over 60 km/h | vehicle_speed  | >60 km/h | >10s |
-|  |   3   | Full brake | brake_pedal_status | True |  |
-| Test open door with speed over 50 km/h  | 1  | Change ignition state to “start” | ignition_status | "start" | |
-|  |   2   | Speed up to over 50 km/h | vehicle_speed   | >50 km/h | |
-|  |   3   | Carefully open the door on driver side | door_status   | valueA: driver, valueB: False | |
-|  |   4   | Close door | door_status  | valueA: driver, valueB: False | |
+|  |   3   | Full brake | brake_pedal_status | True | 10 s |
 | Activate hand brake | 1  | Change ignition state to “accessory” | ignition_status | "accessory" | |
 |  |   2   | Release parking brake (optional) | parking_brake_status  | False | |
 |  |   3  | Activate parking brake | parking_brake_status  | True | |

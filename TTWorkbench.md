@@ -52,7 +52,4 @@ Here we list a bunch of test cases we defined. Our first "Hello World" test case
 | # |                 Name                | Stage |             Description           |        Key      |    Value    |
 |---|-------------------------------------|-------|-----------------------------------|-----------------|-------------|
 | 1 | Testing steering wheel angle sensor |   1   | Change to motor state “accessory” | ignition_status | "accessory" |
-|   |      |       |               |     |       |
-|   |      |       |               |     |       |
-|   |      |       |               |     |       |
-|   |      |       |               |     |       |
+|  |  |   2   | Turn the wheel most left | steering_wheel_angle  | -600° |

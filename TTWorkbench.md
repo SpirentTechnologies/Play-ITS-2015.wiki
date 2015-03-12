@@ -81,3 +81,14 @@ Here we list a bunch of test cases we defined. Our first "Hello World" test case
 |  |  |   2   | Speed up to 30 km/h | vehicle_speed | ~30 km/h | |
 |  |  |   3   | Slow down to 0 km/h | vehicle_speed | 0 km/h | |
 |  |  |   4   | Activate parking brake | parking_brake_status | True | |
+| 9 | Reverse | 1  | Change ignition state to “start” | ignition_status | "start" | |
+|  |  |   2   | Change to gear reverse | transmission_gear_position  | "reverse" | |
+|  |  |   3   | Speed up to about 10 km/h | vehicle_speed | ~10 km/h | |
+|  |  |   4   | Hold the speed for 10 sec | vehicle_speed | ~10 km/h | ~10s |
+|  |  |   5   | Slow down and stop | vehicle_speed | 0 km/h | |
+|  |  |   6   | Activate parking brake | parking_brake_status | True | |
+| 10 | Brakes efficiency | 1  | Change ignition state to “start” | ignition_status | "start" | |
+|  |  |   2   | Speed up to 50 km/h | vehicle_speed  | ~50 km/h | |
+|  |  |   3   | Hold the speed for 10 sec | vehicle_speed | ~50 km/h | ~10s |
+|  |  |   4   | Brake fully to full stop | brake_pedal_status  | True| |
+|  |  |   5   | Check the distance | odometer  | X + 50m | |

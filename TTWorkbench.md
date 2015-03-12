@@ -66,3 +66,51 @@ Here we list a bunch of test cases we defined. Our first "Hello World" test case
 | 4 | Testing full brake with speed over 60 km/h |   1   | Change ignition state to “start” | ignition_status | "start" | |
 |  |  |   2   | Speed up to over 60 km/h | vehicle_speed  | >60 km/h | >10s |
 |  |  |   3   | Full brake | brake_pedal_status | True |  |
+
+Every subtask of a testcase represents a test state.
+
+Testing steering wheel angle sensor
+Insert key and change to ignition state “accessory” (ignition_status “accessory”)
+Turn the wheel most left
+Turn the wheel most right
+Return the wheel to the middle state
+Testing headlamp status
+Insert key and change to ignition state “run”
+Turn the headlamp off (optional)
+Turn the headlamp on
+Turn the headlamp off
+Testing engine speed
+Insert key and change to ignition state “start”
+Set to gear level “N” ; no gear
+Press the gas pedal und keep the engine speed over 2500 rpm for more the 10 seconds
+Release the gas pedal
+Testing full brake with speed over 60 km/h 
+Insert key and change to ignition state “start”
+Speed up to over 60 km/h 
+Keep speed for 10 sec and full brake (pedal status )
+Testing open door with speed over 50 km/h (release maybe Car2x message ?)
+Insert key and change to ignition state “start”
+Speed up to over 50 km/h
+Carefully open the door on driver side
+Close door
+Activate hand brake (already existing app task)
+Insert key and change to ignition state “accessory”
+Release hand brake (optional)
+Activate hand brake
+Speed up and slow down to 30 km/h
+Insert key and change to ignition state “start”
+Speed up to 50 km/h
+Slow down to under 30 km/h
+Keep speed between 10 and 30 km/h for 5 seconds
+Simple speed up and stop
+Insert key and change to ignition state “start”
+Speed up to 30 km/h
+Slow down to 0 km/h
+Activate hand brake
+Pull key
+Reverse
+Insert key and change to ignition state “start”
+Change to gear reverse
+Speed up to about 10 km/h
+Hold the speed for 10 sec
+Slow down and stop

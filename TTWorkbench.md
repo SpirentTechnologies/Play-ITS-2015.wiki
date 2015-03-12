@@ -45,3 +45,14 @@ The communication with the HMI is done by the component TTman. At the beginning 
  After the execution and validation the result is returned by actions:
 
 `action("verdict:" & int2str(f_verdictToInt(v_ret)));`
+
+## Test Case
+Here we list a bunch of test cases we defined. Our first "Hello World" test case is an easy check whether the driver speed up the car to more than 50 km/h in a defined timespan.
+
+| # | Name | State |  Description  | Key | Value |
+|---|------|-------|---------------|-----|-------|
+| 1 |      |       |               |     |       |
+|   |      |       |               |     |       |
+|   |      |       |               |     |       |
+|   |      |       |               |     |       |
+|   |      |       |               |     |       |

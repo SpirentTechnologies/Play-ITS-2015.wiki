@@ -49,8 +49,8 @@ The communication with the HMI is done by the component TTman. At the beginning 
 ## Test Case
 Here we list a bunch of test cases we defined. Our first "Hello World" test case is an easy check whether the driver speed up the car to more than 50 km/h in a defined timespan.
 
-|                 Name                | Stage |             Description           |        Key      |    Value    | Timespan |
-|-------------------------------------|-------|-----------------------------------|-----------------|-------------|-------|
+|                 Name                | S |             Description           |        Key      |    Value    | Timespan |
+|-------------------------------------|---|-----------------------------------|-----------------|-------------|-------|
 | Testing steering wheel angle sensor |   1   | Change ignition state to “accessory” | ignition_status | "accessory" | |
 |  |   2   | Turn the wheel most left | steering_wheel_angle  | -600° | |
 |  |   3   | Turn the wheel most right | steering_wheel_angle  | +600° | |

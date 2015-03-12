@@ -51,14 +51,18 @@ Here we list a bunch of test cases we defined. Our first "Hello World" test case
 
 | # |                 Name                | Stage |             Description           |        Key      |    Value    | Timespan |
 |---|-------------------------------------|-------|-----------------------------------|-----------------|-------------|-------|
-| 1 | Testing steering wheel angle sensor |   1   | Change ignition state to “accessory” | ignition_status | "accessory" |
-|  |  |   2   | Turn the wheel most left | steering_wheel_angle  | -600° |
-|  |  |   3   | Turn the wheel most right | steering_wheel_angle  | +600° |
-|  |  |   4   | Return the wheel to the middle state | steering_wheel_angle  | -90° - +90°  |
-| 2 | Testing headlamp status|   1   | Change ignition state to “run” | ignition_status | "run" |
-|  |  |   2   | Turn the headlamp off (optional) | headlamp_status   | False |
-|  |  |   3   | Turn the headlamp on | headlamp_status   | True |
-|  |  |   4   | Turn the headlamp off | headlamp_status   | False |
-| 3 | Testing engine speed | 1  | Change ignition state to “start” | ignition_status | "start" |
-|  |  |   2   | Set transmission gear position to | transmission_gear_position   | "neutral" |
+| 1 | Testing steering wheel angle sensor |   1   | Change ignition state to “accessory” | ignition_status | "accessory" | |
+|  |  |   2   | Turn the wheel most left | steering_wheel_angle  | -600° | |
+|  |  |   3   | Turn the wheel most right | steering_wheel_angle  | +600° | |
+|  |  |   4   | Return the wheel to the middle state | steering_wheel_angle  | -90° - +90°  | |
+| 2 | Testing headlamp status|   1   | Change ignition state to “run” | ignition_status | "run" | |
+|  |  |   2   | Turn the headlamp off (optional) | headlamp_status   | False | |
+|  |  |   3   | Turn the headlamp on | headlamp_status   | True | |
+|  |  |   4   | Turn the headlamp off | headlamp_status   | False | |
+| 3 | Testing engine speed | 1  | Change ignition state to “start” | ignition_status | "start" | |
+|  |  |   2   | Set transmission gear position to | transmission_gear_position   | "neutral" | |
 |  |  |   3  | Press gas pedal, keep engine speed over 2500 rpm for more the 10 seconds | engine_speed   | >2500 | ~10s |
+|  |  |   4  | Release the gas pedal | accelerator_pedal_position   | 0% | |
+| 4 | Testing full brake with speed over 60 km/h |   1   | Change ignition state to “start” | ignition_status | "start" | |
+|  |  |   2   | Speed up to over 60 km/h | vehicle_speed  | >60 km/h | >10s |
+|  |  |   3   | Full brake | brake_pedal_status | True |  |

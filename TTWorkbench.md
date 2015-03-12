@@ -49,7 +49,16 @@ The communication with the HMI is done by the component TTman. At the beginning 
 ## Test Case
 Here we list a bunch of test cases we defined. Our first "Hello World" test case is an easy check whether the driver speed up the car to more than 50 km/h in a defined timespan.
 
-| # |                 Name                | Stage |             Description           |        Key      |    Value    |
-|---|-------------------------------------|-------|-----------------------------------|-----------------|-------------|
-| 1 | Testing steering wheel angle sensor |   1   | Change to motor state “accessory” | ignition_status | "accessory" |
+| # |                 Name                | Stage |             Description           |        Key      |    Value    | Timespan |
+|---|-------------------------------------|-------|-----------------------------------|-----------------|-------------|-------|
+| 1 | Testing steering wheel angle sensor |   1   | Change ignition state to “accessory” | ignition_status | "accessory" |
 |  |  |   2   | Turn the wheel most left | steering_wheel_angle  | -600° |
+|  |  |   3   | Turn the wheel most right | steering_wheel_angle  | +600° |
+|  |  |   4   | Return the wheel to the middle state | steering_wheel_angle  | -90° - +90°  |
+| 2 | Testing headlamp status|   1   | Change ignition state to “run” | ignition_status | "run" |
+|  |  |   2   | Turn the headlamp off (optional) | headlamp_status   | False |
+|  |  |   3   | Turn the headlamp on | headlamp_status   | True |
+|  |  |   4   | Turn the headlamp off | headlamp_status   | False |
+| 3 | Testing engine speed | 1  | Change ignition state to “start” | ignition_status | "start" |
+|  |  |   2   | Set transmission gear position to | transmission_gear_position   | "neutral" |
+|  |  |   3  | Press gas pedal, keep engine speed over 2500 rpm for more the 10 seconds | engine_speed   | >2500 | ~10s |

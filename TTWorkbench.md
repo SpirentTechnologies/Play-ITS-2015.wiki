@@ -51,7 +51,7 @@ Here we list a bunch of test cases we defined. Our first "Hello World" test case
 
 |                 Name                | S |             Description           |        Key      |    Value    | Timespan |
 |-------------------------------------|---|-----------------------------------|----------------|-------------|-------|
-| Test steering wheel angle sensor |   1   | Change ignition state to “accessory” | ignition_status | "accessory" | |
+| Test steering wheel angle |   1   | Change ignition state to “accessory” | ignition_status | "accessory" | |
 |  |   2   | Turn the wheel most left | steering_wheel_angle  | -600° | |
 |  |   3   | Turn the wheel most right | steering_wheel_angle  | +600° | |
 |  |   4   | Return the wheel to the middle state | steering_wheel_angle  | -90° - +90°  | |
@@ -73,11 +73,11 @@ Here we list a bunch of test cases we defined. Our first "Hello World" test case
 | Activate hand brake | 1  | Change ignition state to “accessory” | ignition_status | "accessory" | |
 |  |   2   | Release parking brake (optional) | parking_brake_status  | False | |
 |  |   3  | Activate parking brake | parking_brake_status  | True | |
-| Speed up to 50 and slow down to 30 km/h | 1  | Change ignition state to “start” | ignition_status | "start" | |
+| Speed up to 50 & slow down to 30 km/h | 1  | Change ignition state to “start” | ignition_status | "start" | |
 |  |   2   | Speed up to 50 km/h | vehicle_speed | ~50 km/h | |
 |  |   3   | Slow down to under 30 km/h | vehicle_speed | <30 km/h | |
 |  |   4  | Keep speed between 10 and 30 km/h for 5 seconds | vehicle_speed | >10 AND <30 km/h | ~5s |
-| Speed up to 30 and stop | 1  | Change ignition state to “start” | ignition_status | "start" | |
+| Speed up to 30 & stop | 1  | Change ignition state to “start” | ignition_status | "start" | |
 |  |   2   | Speed up to 30 km/h | vehicle_speed | ~30 km/h | |
 |  |   3   | Slow down to 0 km/h | vehicle_speed | 0 km/h | |
 |  |   4   | Activate parking brake | parking_brake_status | True | |

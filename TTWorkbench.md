@@ -57,7 +57,7 @@ Here we list a bunch of test cases we defined. Our first "Hello World" test case
 |  |   4   | Return the wheel to the middle state | steering_wheel_angle  | -90° - +90°  | 10 s|
 | Test open door with speed over 50 km/h  | 1  | Change ignition state to “start” | ignition_status | "start" | 10 s|
 |  |   2   | Speed up to over 50 km/h | vehicle_speed   | >50 km/h | 30 s|
-|  |   3   | Carefully open the door on driver side | door_status   | valueA: driver, valueB: False | 15 s|
+|  |   3   | Carefully open the door on driver side | door_status   | valueA: driver, valueB: True | 15 s|
 |  |   4   | Close door | door_status  | valueA: driver, valueB: False | 15 s|
 | Test headlamp status|   1   | Change ignition state to “run” | ignition_status | "run" | 10 s|
 |  |   2   | Turn the headlamp off (optional) | headlamp_status   | False | 10 s|

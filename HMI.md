@@ -51,10 +51,10 @@ The HMI service uses the TTman client API to communicate with the TTserver to st
 Test cases relay information to the HMI service using the `action` function. The function looks as follows for relaying progress information:
 
 ```java
-action("stage:$stage")
+action("stage:$stage,timeWindow:$timeWindow")
 ```
 
-where `$stage` is an integer from 1 onwards.
+where `$stage` is an integer from 1 onwards and `$timeWindow` is an integer from 0 onwards. The current stage is passed to the service. The time window determines how long the tester has to reach the conditions to pass the current stage. A time window value of 0 indicates a test case stage that does not have a time limitation.
 
 Here is the function used for relaying verdict information:
 

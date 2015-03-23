@@ -51,7 +51,7 @@ Here we list a bunch of test cases we defined. Our first "Hello World" test case
 
 |                 Name                | S |             Description           |        Key      |    Value    | Timespan |
 |-------------------------------------|---|-----------------------------------|----------------|-------------|-------|
-| Test steering wheel angle |   1   | Change ignition state to “accessory” | ignition_status | "accessory" | |
+| Test steering wheel angle |   1   | Change ignition state to “accessory” | ignition_status | "accessory" |20 s|
 |  |   2   | Turn the wheel most left | steering_wheel_angle  | -600° | 10 s|
 |  |   3   | Turn the wheel most right | steering_wheel_angle  | +600° | 10 s|
 |  |   4   | Return the wheel to the middle state | steering_wheel_angle  | -90° - +90°  | 10 s|

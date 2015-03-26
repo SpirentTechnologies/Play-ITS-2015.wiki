@@ -55,8 +55,8 @@ And looks like this:
 ## Instruction
 
 ```
-1.a.1.) Download the [OpenXC Simulator] (https://github.com/openxc/openxc-vehicle-simulator)
-1.a.2.) Follow the [instructions](https://github.com/openxc/openxc-vehicle-simulator/blob/master/README.md) to start the simulation
+1.a.1.) Download the OpenXC Simulator
+1.a.2.) Follow the instructions to start the simulation
 1.b.1.) Connect the Hardware via Bluetooth or RS232 serial port
 2.) run file.jar -mode
 where mode = sim, rs232 or bluetooth

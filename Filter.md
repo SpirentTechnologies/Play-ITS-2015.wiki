@@ -28,11 +28,11 @@ The data-table has following entries:
 
 And looks like this:
 
-| OpenXC-Key    | OBD2-Key                 | ValueA | ValueB | Timestamp  |
-|---------------|--------------------------|--------|--------|------------|
-| vehicle_speed | 0D                       |        |        | 1424944430 |
-| engine_speed  | 0C                       | 3267   |        | 1424942430 |
-| door_status   | (depends on manufacturer | driver | true   | 1424945123 |
+| OpenXC-Key    | OBD2-Key                 | ValueA | EventValue | Timestamp  |
+|---------------|--------------------------|--------|------------|------------|
+| vehicle_speed | 0D                       |        |            | 1424944430 |
+| engine_speed  | 0C                       | 3267   |            | 1424942430 |
+| door_status   | (depends on manufacturer | driver |    true    | 1424945123 |
 
 ## Used Software
 - [OpenXC Simulator] (https://github.com/openxc/openxc-vehicle-simulator)

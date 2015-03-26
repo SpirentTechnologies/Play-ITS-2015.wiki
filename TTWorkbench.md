@@ -87,6 +87,8 @@ Here we list a bunch of test cases we defined. Our first "Hello World" test case
 |  |   4   | Hold the speed for 10 sec | vehicle_speed | ~10 km/h | 20s |
 |  |   5   | Slow down and stop | vehicle_speed | 0 km/h | 20 s |
 |  |   6   | Activate parking brake | parking_brake_status | True | 10 s |
+| OBD2 testcase | 1  | Change ignition state to “start” | battery_status | "12.0" | 20 s|
+|  |   2   | Speed up the engine to 2500 | engine_speed  | 2500 rpm | 20 s |
 | Test Brakes' efficiency | 1  | Change ignition state to “start” | ignition_status | "start" | 20 s|
 |  |   2   | Speed up to 50 km/h | vehicle_speed  | ~50 km/h | 30 s |
 |  |   3   | Hold the speed for 10 sec | vehicle_speed | ~50 km/h | 20 s |

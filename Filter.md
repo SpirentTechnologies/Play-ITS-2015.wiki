@@ -4,7 +4,7 @@
 This is an implentation of the CAN ELM 327 adaptation. It uses messages in OpenXC-Json-Format, and builds a current  value-database. The data is received from the [OpenXC Simulator] (https://github.com/openxc/openxc-vehicle-simulator) or directly via hardware from the [ELM327 Module](http://elmelectronics.com/DSheets/ELM327DS.pdf). This database is used by the [TTWorkbench] (https://github.com/TestingTechnologies/Play-ITS-2015/tree/master/TTCN) for further treatment. If the messages are received directly from the hardware, it is necessary to convert the messages to the OpenXC message format. The TTWorkbench initiate the process by sending a START-Message which contains the desired type of Data(e.g. vehicle speed) and the interval in which this data should be received. If at least one entry in the datatable has a valid interval-value, a thread is running, which sends the data out of the datatable to the workbench in the requested intervall. Also another thread is running, which refreshes the data inside of the datatable using received data from the Simulator respectively ELM327.
 
 ## Data-Table
-The data-table has follwing entries:
+The data-table has following entries:
 
 - steering_wheel_angle
 - torque_at_transmission
@@ -39,6 +39,15 @@ And looks like this:
 - [OpenXC message Format] (https://github.com/openxc/openxc-message-format)
 - [OpenXC] (https://github.com/openxc)
 
+## Used Libraries
+- java json
+- [java simple serial port](https://code.google.com/p/java-simple-serial-connector/)
+- [bluecove](http://bluecove.org/)
+
+## Similar Repositories
+- [java-cardiag](https://github.com/dmatej/java-cardiag)
+- [obd-java-api](https://github.com/pires/obd-java-api)
+
 ## Used Hardware
 - [ELM327 Module](http://elmelectronics.com/DSheets/ELM327DS.pdf)
 - CAN compatible Car
@@ -46,7 +55,9 @@ And looks like this:
 ## Instruction
 
 ```
-1.a.) Start the OpenXC Simulator
-1.b.) Connect the Hardware
-2.) run file.jar
+1.a.1.) Download the [OpenXC Simulator] (https://github.com/openxc/openxc-vehicle-simulator)
+1.a.2.) Follow the [instructions](https://github.com/openxc/openxc-vehicle-simulator/blob/master/README.md)
+1.b.1.) Connect the Hardware via Bluetooth or RS232 serial port
+2.) run file.jar -mode
+where mode = sim, rs232 or bluetooth
 ```

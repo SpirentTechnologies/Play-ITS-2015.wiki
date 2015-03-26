@@ -70,7 +70,7 @@ Here we list a bunch of test cases we defined. Our first "Hello World" test case
 | Test full brake with speed over 60 km/h |   1   | Change ignition state to “start” | ignition_status | "start" | 20 s |
 |  |   2   | Speed up to over 60 km/h | vehicle_speed  | >60 km/h | 30s |
 |  |   3   | Full brake | brake_pedal_status | True | 15 s |
-| Activate hand brake | 1  | Change ignition state to “accessory” | ignition_status | "accessory" | 20 s |
+| Activate parking brake | 1  | Change ignition state to “accessory” | ignition_status | "accessory" | 20 s |
 |  |   2   | Release parking brake (optional) | parking_brake_status  | False | 10 s |
 |  |   3  | Activate parking brake | parking_brake_status  | True | 10 s |
 | Speed up to 50 & slow down to 30 km/h | 1  | Change ignition state to “start” | ignition_status | "start" | 20 s|

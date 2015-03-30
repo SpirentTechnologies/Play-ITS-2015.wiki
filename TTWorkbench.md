@@ -54,46 +54,46 @@ Here we list a bunch of test cases we defined. Our first "Hello World" test case
 
 |                 Name                | S |             Description           |        Key      |    Value    | Timespan |
 |-------------------------------------|---|-----------------------------------|----------------|-------------|-------|
-| Test steering wheel angle |   1   | Change ignition state to “accessory” | ignition_status | "accessory" |20 s|
-|  |   2   | Turn the wheel most left | steering_wheel_angle  | -600° | 10 s|
-|  |   3   | Turn the wheel most right | steering_wheel_angle  | +600° | 10 s|
-|  |   4   | Return the wheel to the middle state | steering_wheel_angle  | -90° - +90°  | 10 s|
-| Test open door with speed over 50 km/h  | 1  | Change ignition state to “start” | ignition_status | "start" | 20 s|
-|  |   2   | Speed up to over 50 km/h | vehicle_speed   | >50 km/h | 30 s|
-|  |   3   | Carefully open the door on driver side | door_status   | valueA: driver, valueB: True | 15 s|
-|  |   4   | Close door | door_status  | valueA: driver, valueB: False | 15 s|
-| Test headlamp status|   1   | Change ignition state to “run” | ignition_status | "run" | 20 s|
-|  |   2   | Turn the headlamp off (optional) | headlamp_status   | False | 10 s|
-|  |   3   | Turn the headlamp on | headlamp_status   | True | 10 s|
-|  |   4   | Turn the headlamp off | headlamp_status   | False | 10 s|
-| Test engine rotation speed | 1  | Change ignition state to “start” | ignition_status | "start" | 20 s|
-|  |   2   | Set transmission gear position to | transmission_gear_position   | "neutral" | 10 s|
-|  |   3  | Press gas pedal, keep engine speed over 2500 rpm for more than 10 seconds | engine_speed   | >2500 | 30 s |
-|  |   4  | Release the gas pedal | accelerator_pedal_position   | 0% | 10 s |
-| Test full brake with speed over 60 km/h |   1   | Change ignition state to “start” | ignition_status | "start" | 20 s |
-|  |   2   | Speed up to over 60 km/h | vehicle_speed  | >60 km/h | 30s |
-|  |   3   | Full brake | brake_pedal_status | True | 15 s |
-| Activate parking brake | 1  | Change ignition state to “accessory” | ignition_status | "accessory" | 20 s |
-|  |   2   | Release parking brake (optional) | parking_brake_status  | False | 10 s |
-|  |   3  | Activate parking brake | parking_brake_status  | True | 10 s |
-| Speed up to 50 & slow down to 30 km/h | 1  | Change ignition state to “start” | ignition_status | "start" | 20 s|
-|  |   2   | Speed up to 50 km/h | vehicle_speed | ~50 km/h | 30 s |
-|  |   3   | Slow down to under 30 km/h | vehicle_speed | <30 km/h | 30 s |
-|  |   4  | Keep speed between 10 and 30 km/h for 5 seconds | vehicle_speed | >10 AND <30 km/h | 30s |
-| Speed up to 30 & stop | 1  | Change ignition state to “start” | ignition_status | "start" | 20 s |
-|  |   2   | Speed up to 30 km/h | vehicle_speed | ~30 km/h | 30 s |
-|  |   3   | Slow down to 0 km/h | vehicle_speed | 0 km/h | 30 s |
-|  |   4   | Activate parking brake | parking_brake_status | True | 10 s |
-| Drive in reverse | 1  | Change ignition state to “start” | ignition_status | "start" | 20 s |
-|  |   2   | Change to gear reverse | transmission_gear_position  | "reverse" | 10 s |
-|  |   3   | Speed up to about 10 km/h | vehicle_speed | ~10 km/h | 20 s |
-|  |   4   | Hold the speed for 10 sec | vehicle_speed | ~10 km/h | 20s |
-|  |   5   | Slow down and stop | vehicle_speed | 0 km/h | 20 s |
-|  |   6   | Activate parking brake | parking_brake_status | True | 10 s |
-| OBD2 testcase | 1  | Change ignition state to “start” | battery_status | "12.0" | 20 s|
-|  |   2   | Speed up the engine to 2500 | engine_speed  | 2500 rpm | 20 s |
-| Test Brakes' efficiency | 1  | Change ignition state to “start” | ignition_status | "start" | 20 s|
-|  |   2   | Speed up to 50 km/h | vehicle_speed  | ~50 km/h | 30 s |
-|  |   3   | Hold the speed for 10 sec | vehicle_speed | ~50 km/h | 20 s |
-|  |   4   | Brake fully to full stop | brake_pedal_status  | True| 15 s |
-|  |   5   | Check the distance | odometer  | X + 50m | 5 s |
+| Test steering wheel angle |   1   | Change ignition state to “accessory” | ignition_status | "accessory" |40 s|
+|  |   2   | Turn the wheel most left | steering_wheel_angle  | -600° | 20 s|
+|  |   3   | Turn the wheel most right | steering_wheel_angle  | +600° | 20 s|
+|  |   4   | Return the wheel to the middle state | steering_wheel_angle  | -90° - +90°  | 20 s|
+| Test open door with speed over 50 km/h  | 1  | Change ignition state to “start” | ignition_status | "start" | 40 s|
+|  |   2   | Speed up to over 50 km/h | vehicle_speed   | >50 km/h | 60 s|
+|  |   3   | Carefully open the door on driver side | door_status   | valueA: driver, valueB: True | 30 s|
+|  |   4   | Close door | door_status  | valueA: driver, valueB: False | 30 s|
+| Test headlamp status|   1   | Change ignition state to “run” | ignition_status | "run" | 40 s|
+|  |   2   | Turn the headlamp off (optional) | headlamp_status   | False | 20 s|
+|  |   3   | Turn the headlamp on | headlamp_status   | True | 20 s|
+|  |   4   | Turn the headlamp off | headlamp_status   | False | 20 s|
+| Test engine rotation speed | 1  | Change ignition state to “start” | ignition_status | "start" | 40 s|
+|  |   2   | Set transmission gear position to | transmission_gear_position   | "neutral" | 20 s|
+|  |   3  | Press gas pedal, keep engine speed over 2500 rpm for more than 10 seconds | engine_speed   | >2500 | 60 s |
+|  |   4  | Release the gas pedal | accelerator_pedal_position   | 0% | 20 s |
+| Test full brake with speed over 60 km/h |   1   | Change ignition state to “start” | ignition_status | "start" | 40 s |
+|  |   2   | Speed up to over 60 km/h | vehicle_speed  | >60 km/h | 60s |
+|  |   3   | Full brake | brake_pedal_status | True | 30 s |
+| Activate parking brake | 1  | Change ignition state to “accessory” | ignition_status | "accessory" | 40 s |
+|  |   2   | Release parking brake (optional) | parking_brake_status  | False | 20 s |
+|  |   3  | Activate parking brake | parking_brake_status  | True | 20 s |
+| Speed up to 50 & slow down to 30 km/h | 1  | Change ignition state to “start” | ignition_status | "start" | 40 s|
+|  |   2   | Speed up to 50 km/h | vehicle_speed | ~50 km/h | 60 s |
+|  |   3   | Slow down to under 30 km/h | vehicle_speed | <30 km/h | 60 s |
+|  |   4  | Keep speed between 10 and 30 km/h for 5 seconds | vehicle_speed | >10 AND <30 km/h | 60s |
+| Speed up to 30 & stop | 1  | Change ignition state to “start” | ignition_status | "start" | 40 s |
+|  |   2   | Speed up to 30 km/h | vehicle_speed | ~30 km/h | 60 s |
+|  |   3   | Slow down to 0 km/h | vehicle_speed | 0 km/h | 60 s |
+|  |   4   | Activate parking brake | parking_brake_status | True | 20 s |
+| Drive in reverse | 1  | Change ignition state to “start” | ignition_status | "start" | 40 s |
+|  |   2   | Change to gear reverse | transmission_gear_position  | "reverse" | 20 s |
+|  |   3   | Speed up to about 10 km/h | vehicle_speed | ~10 km/h | 40 s |
+|  |   4   | Hold the speed for 10 sec | vehicle_speed | ~10 km/h | 40s |
+|  |   5   | Slow down and stop | vehicle_speed | 0 km/h | 40 s |
+|  |   6   | Activate parking brake | parking_brake_status | True | 20 s |
+| OBD2 testcase | 1  | Change ignition state to “start” | battery_status | "12.0" | 40 s|
+|  |   2   | Speed up the engine to 2500 | engine_speed  | 2500 rpm | 40 s |
+| Test Brakes' efficiency | 1  | Change ignition state to “start” | ignition_status | "start" | 40 s|
+|  |   2   | Speed up to 50 km/h | vehicle_speed  | ~50 km/h | 60 s |
+|  |   3   | Hold the speed for 10 sec | vehicle_speed | ~50 km/h | 40 s |
+|  |   4   | Brake fully to full stop | brake_pedal_status  | True| 30 s |
+|  |   5   | Check the distance | odometer  | X + 50m | 10 s |

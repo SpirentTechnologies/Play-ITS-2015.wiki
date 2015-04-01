@@ -67,7 +67,7 @@ Here we list a bunch of test cases we defined. Our first "Hello World" test case
 |  |   3   | Turn the headlamp on | headlamp_status   | True | 20 s|
 |  |   4   | Turn the headlamp off | headlamp_status   | False | 20 s|
 | Test engine rotation speed | 1  | Change ignition state to “start” | ignition_status | "start" | 40 s|
-|  |   2   | Set transmission gear position to | transmission_gear_position   | "neutral" | 20 s|
+|  |   2   | Set transmission gear position to | gear_lever_position   | "neutral" | 20 s|
 |  |   3  | Press gas pedal, keep engine speed over 2500 rpm for more than 10 seconds | engine_speed   | >2500 | 60 s |
 |  |   4  | Release the gas pedal | accelerator_pedal_position   | 0% | 20 s |
 | Test full brake with speed over 60 km/h |   1   | Change ignition state to “start” | ignition_status | "start" | 40 s |
@@ -85,7 +85,7 @@ Here we list a bunch of test cases we defined. Our first "Hello World" test case
 |  |   3   | Slow down to 0 km/h | vehicle_speed | 0 km/h | 60 s |
 |  |   4   | Activate parking brake | parking_brake_status | True | 20 s |
 | Drive in reverse | 1  | Change ignition state to “start” | ignition_status | "start" | 40 s |
-|  |   2   | Change to gear reverse | transmission_gear_position  | "reverse" | 20 s |
+|  |   2   | Change to gear reverse | gear_lever_position | "reverse" | 20 s |
 |  |   3   | Speed up to about 10 km/h | vehicle_speed | ~10 km/h | 40 s |
 |  |   4   | Hold the speed for 10 sec | vehicle_speed | ~10 km/h | 40s |
 |  |   5   | Slow down and stop | vehicle_speed | 0 km/h | 40 s |

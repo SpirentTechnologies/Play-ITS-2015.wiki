@@ -47,8 +47,41 @@ The communication with the HMI is done by the component TTman. At the beginning 
 `action("verdict:" & int2str(f_verdictToInt(v_ret)));`
 
 ## Test Cases
+Every test cases contains a specified number of stages. Every stage defines one task for the tester. The tester gets a specific timespan to solve the task. Stages are implemented as sub functions, which receive some parameters to define the target state. These function request the Filter specifice values to know if the target states are reached.
 ### Test case structure
- **TODO: add structure for an sample or abstract test case**
+Abstract implementation of a sub function / stage
+```
+function f_ABSTRACT_REQUEST(p_abstract, p_variance, p_time_out){
+   var verdicttype v_ret := none	
+   filterPort.send(m_FilterAbstractRequestStart);
+   t_TC_Global.start(p_time_out);
+		
+   alt {
+	[] filterPort.receive(mw_FilterResponseAbstractRequest(p_abstract, p_variance)) {
+	  //target value reached
+          v_ret := pass
+	}
+        [] filterPort.receive {
+	  //received some other thing
+	  v_ret := fail;
+	  repeat;
+	}
+	[] t_TC_Global.timeout {
+	  //time out-> stage failed
+	  if (v_ret != fail){ 
+	    v_ret := inconc;
+	  }
+	}
+  }
+			
+  filterPort.send(m_FilterAcceleratorPedalStop);
+  if (v_ret != pass) {
+	setverdict(v_ret);
+	f_tearDown();
+  }
+  return v_ret;
+  }
+``` 
 ### Test case list
 Here we list a bunch of test cases we defined. Our first "Hello World" test case is an easy check whether the driver speed up the car to more than 50 km/h in a defined timespan.
 

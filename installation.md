@@ -1,8 +1,14 @@
 # Installation Guide
 
+***
+
 ## CANFilter
 
+***
+
 ## TestCoreLogic on TTworkbench
+
+***
 
 ## HMI
 
@@ -14,3 +20,5 @@ Carry out the following steps to prepare the HMI:
 4. Adjust the ```config.properties``` as required
 5. Copy both files to the directory ```Android/data/com.testingtech.car2x.hmi/files```
 6. Ensure the TTman server is running and provide the server's IP when you start the application
+
+***

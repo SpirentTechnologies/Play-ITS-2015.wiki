@@ -55,9 +55,28 @@ And looks like this:
 ## Instruction
 
 ```
-1.a.1.) Download the OpenXC Simulator
-1.a.2.) Follow the instructions to start the simulation
-1.b.1.) Connect the Hardware via Bluetooth or RS232 serial port
-2.) run file.jar -mode
-where mode = sim, rs232 or bluetooth
+Using the Simulator:
+A.1.) Download the OpenXC Simulator
+A.2.) Edit the pip-requirements.txt file to:
+Flask==0.10.1
+Jinja2==2.7
+MarkupSafe==0.18
+Werkzeug==0.9.2
+distribute==0.7.3
+itsdangerous==0.22
+wsgiref==0.1.2
+A.3.) Follow the instructions to start the simulation
+A.4.) Edit the module parameters to:
+
+
+Using ELM327-Bluetooth:
+B.1.) Connect the Hardware using Bluetooth
+B.2.) Research the Bluetooth Device name (e.g. OBDII)
+B.3.) Edit the module parameters to:
+
+
+Using the ELM327-Serialport:
+C.1.) Connect the Hardware via RS232 serial port
+C.2.) Detect the outgoing COM-Port (e.g. COM4)
+C.3.) Edit the module parameters to:
 ```

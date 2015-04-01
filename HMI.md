@@ -94,6 +94,10 @@ The App does not validate the XML file. Validation can however be carried out ex
 </xs:schema>
 ```
 
+***
+
 ## App Log
 
 The App logs status information as well as errors to a local log file. The file is called ```Log.txt``` and is located in ```Android/data/com.testingtech.car2x.hmi/files/```.
+
+***

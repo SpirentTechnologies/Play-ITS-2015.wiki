@@ -22,7 +22,7 @@ The HMI-service parses received information using the Java MessageFormat class.
 
 ## App Configuration
 
-The App uses two configuration files, namely _sources.xml_ and _config.properties_.
+The App uses two configuration files, namely _sources.xml_ and _config.properties_. These files must be located in ```Android/data/com.testingtech.car2x.hmi/files/```.
 
 The XML file is used by the App to load a list of all supported test cases. The file contents can be adjusted in order to:
 
@@ -93,3 +93,7 @@ The App does not validate the XML file. Validation can however be carried out ex
 </xs:attribute>
 </xs:schema>
 ```
+
+## App Log
+
+The App logs status information as well as errors to a local log file. The file is called ```Log.txt``` and is located in ```Android/data/com.testingtech.car2x.hmi/files/```.

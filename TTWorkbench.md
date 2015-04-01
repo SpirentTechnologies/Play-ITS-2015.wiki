@@ -57,21 +57,21 @@ function f_ABSTRACT_REQUEST(p_abstract, p_variance, p_time_out){
    t_TC_Global.start(p_time_out);
 		
    alt {
-	[] filterPort.receive(mw_FilterResponseAbstractRequest(p_abstract, p_variance)) {
-	  //target value reached
+      [] filterPort.receive(mw_FilterResponseAbstractRequest(p_abstract, p_variance)) {
+          //target value reached
           v_ret := pass
-	}
-        [] filterPort.receive {
-	  //received some other thing
-	  v_ret := fail;
-	  repeat;
-	}
-	[] t_TC_Global.timeout {
-	  //time out-> stage failed
-	  if (v_ret != fail){ 
-	    v_ret := inconc;
-	  }
-	}
+      }
+      [] filterPort.receive {
+          //received some other thing
+          v_ret := fail;
+          repeat;
+      }
+      [] t_TC_Global.timeout {
+          //time out-> stage failed
+          if (v_ret != fail){ 
+            v_ret := inconc;
+          }
+      }
   }
 			
   filterPort.send(m_FilterAcceleratorPedalStop);

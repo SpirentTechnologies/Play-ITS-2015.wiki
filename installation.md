@@ -27,6 +27,6 @@ Carry out the following steps to prepare the HMI:
 
 * Please consider to unload any campaign loader file (*.clf) from the TTCN-3 Execution Management Perspective before your run the TTman Server via TTworkbench. Otherwise you may get an error concerning the licence of your TTworbench.
 
-* Please consider to restart the HMI App and the TTman server for each test case you want to run
+* Please consider to restart the HMI App and the TTman server for each test case you want to run.
 
 ***

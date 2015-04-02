@@ -22,3 +22,9 @@ Carry out the following steps to prepare the HMI:
 6. Ensure the TTman server is running and provide the server's IP when you start the application
 
 ***
+
+## Troubleshooting
+
+Please consider to unload any campaign loader file (*.clf) before your run the TTman Server via TTworkbench. Otherwise you may get an error concerning the licence of your TTworbench.
+
+***

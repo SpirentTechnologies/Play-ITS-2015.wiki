@@ -25,6 +25,6 @@ Carry out the following steps to prepare the HMI:
 
 ## Troubleshooting
 
-Please consider to unload any campaign loader file (*.clf) before your run the TTman Server via TTworkbench. Otherwise you may get an error concerning the licence of your TTworbench.
+1 Please consider to unload any campaign loader file (*.clf) before your run the TTman Server via TTworkbench. Otherwise you may get an error concerning the licence of your TTworbench.
 
 ***

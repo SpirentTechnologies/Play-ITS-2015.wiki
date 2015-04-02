@@ -105,9 +105,11 @@ The App logs status information as well as errors to a local log file. The file 
 ## Building the App
 
 The App was developed with Android Studio v1.1. It is dependant on several JAR libraries, consisting of primarily the TTman Client API from Testing Technologies IST GmbH.
+
 Carry out the following steps to include the libraries:
-1 Create a ```libs/``` folder under the project root folder
-2 Copy all dependant JARs into the created folder
-3 Add the JARs to the project build path
+
+1. Create a ```libs/``` folder under the project root folder
+2. Copy all dependant JARs into the created folder
+3. Add the JARs to the project build path
 
 ***

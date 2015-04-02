@@ -52,7 +52,7 @@ X.4.) You are ready to run your tests.
 
 ## TestCoreLogic on TTworkbench
 
-Simply clone the git project and import it into TTworkbench. Your can start the TTman server and test cases as usual.
+Simply clone the git project and import it into TTworkbench. Your can start the TTman server and test cases as usual. Either run the given campaign loader file (*.clf) or build a new one within TTworkbench.
 
 ## HMI
 

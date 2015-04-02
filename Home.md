@@ -7,6 +7,6 @@ This project provides a platform for testing vehicles equipped with CAN systems.
 
 ## Overview
 
-https://cloud.githubusercontent.com/assets/9304047/6960479/01f30776-d923-11e4-8705-00a0e1a3df0c.png
+![](https://cloud.githubusercontent.com/assets/9304047/6960479/01f30776-d923-11e4-8705-00a0e1a3df0c.png)
 
 

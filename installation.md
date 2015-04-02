@@ -8,7 +8,7 @@
 
 ## TestCoreLogic on TTworkbench
 
-***
+Simply clone the git project and import it into TTworkbench. Your can start the TTman server and test cases as usual.
 
 ## HMI
 

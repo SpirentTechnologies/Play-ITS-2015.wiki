@@ -7,14 +7,7 @@
 Using the Simulator:
 
 1. Download the OpenXC Simulator
-2. Edit the pip-requirements.txt file to:
-** Flask==0.10.1
-** Jinja2==2.7
-** MarkupSafe==0.18
-** Werkzeug==0.9.2
-** distribute==0.7.3
-** itsdangerous==0.22
-**wsgiref==0.1.2
+2. Edit the pip-requirements.txt file to: | Flask==0.10.1 | Jinja2==2.7 | MarkupSafe==0.18 | Werkzeug==0.9.2 | distribute==0.7.3 | itsdangerous==0.22 | wsgiref==0.1.2 |
 3. Follow the instructions to start the simulation
 4. Start the TTWorkbench
 5. Start the campaign Car2X_Testcases_Simulator.clf

@@ -6,7 +6,7 @@
 
 Using the Simulator:
 
-1. Download the OpenXC Simulator
+1. Download the OpenXC Simulator from http://openxcplatform.com/projects/simulator.html
 2. Edit the pip-requirements.txt file to: | Flask==0.10.1 | Jinja2==2.7 | MarkupSafe==0.18 | Werkzeug==0.9.2 | distribute==0.7.3 | itsdangerous==0.22 | wsgiref==0.1.2 |
 3. Follow the instructions to start the simulation
 4. Start the TTWorkbench
